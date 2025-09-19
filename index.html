@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tugas 2 - Data Pegawai</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      tfoot {
+        font-weight: bold;
+        background-color: #e9e9e9;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Tugas 2 - Data Pegawai</h1>
+
+    <script>
+      // Data Pegawai
+      const nama = "dodi prayodi";
+      const umur = 25;
+      const jabatan = "manajer";
+      const status = "menikah";
+
+      // Variabel Gaji
+      let gajiPokok;
+      let tunjanganJabatan;
+      let bpjs;
+      let tunjanganKeluarga;
+      let totalGaji;
+
+      // Perhitungan Gaji Pokok menggunakan if
+      if (jabatan === "manajer") {
+        gajiPokok = 15000000;
+      } else if (jabatan === "asisten manajer") {
+        gajiPokok = 10000000;
+      } else if (jabatan === "staff") {
+        gajiPokok = 5000000;
+      } else {
+        gajiPokok = 0; // Jika jabatan tidak dikenali
+      }
+
+      // Perhitungan Tunjangan Jabatan (15% dari Gaji Pokok)
+      tunjanganJabatan = 0.15 * gajiPokok;
+
+      // Perhitungan BPJS (10% dari Gaji Pokok)
+      bpjs = 0.1 * gajiPokok;
+
+      // Perhitungan Tunjangan Keluarga menggunakan operator ternary
+      tunjanganKeluarga = status === "menikah" ? 0.2 * gajiPokok : 0;
+
+      // Perhitungan Total Gaji
+      totalGaji = gajiPokok + tunjanganJabatan + tunjanganKeluarga - bpjs;
+
+      // Cetak Tabel menggunakan document.write()
+      document.write("<table>");
+
+      // Header Tabel (thead)
+      document.write("<thead>");
+      document.write("<tr>");
+      document.write("<th>Deskripsi</th>");
+      document.write("<th>Nilai</th>");
+      document.write("</tr>");
+      document.write("</thead>");
+
+      // Isi Tabel (tbody)
+      document.write("<tbody>");
+      document.write("<tr><td>Nama Pegawai</td><td>" + nama + "</td></tr>");
+      document.write("<tr><td>Umur</td><td>" + umur + " tahun</td></tr>");
+      document.write("<tr><td>Jabatan</td><td>" + jabatan + "</td></tr>");
+      document.write("<tr><td>Status</td><td>" + status + "</td></tr>");
+      document.write(
+        "<tr><td>Gaji Pokok</td><td>Rp " +
+          gajiPokok.toLocaleString("id-ID") +
+          "</td></tr>"
+      );
+      document.write(
+        "<tr><td>Tunjangan Jabatan (15%)</td><td>Rp " +
+          tunjanganJabatan.toLocaleString("id-ID") +
+          "</td></tr>"
+      );
+      document.write(
+        "<tr><td>Tunjangan Keluarga (20%)</td><td>Rp " +
+          tunjanganKeluarga.toLocaleString("id-ID") +
+          "</td></tr>"
+      );
+      document.write(
+        "<tr><td>BPJS (10%)</td><td>Rp " +
+          bpjs.toLocaleString("id-ID") +
+          "</td></tr>"
+      );
+      document.write("</tbody>");
+
+      // Footer Tabel (tfoot)
+      document.write("<tfoot>");
+      document.write("<tr>");
+      document.write(
+        "<td>Total Gaji</td><td>Rp " +
+          totalGaji.toLocaleString("id-ID") +
+          "</td>"
+      );
+      document.write("</tr>");
+      document.write("</tfoot>");
+
+      document.write("</table>");
+
+      document.write(
+        "<p style='text-align: center; font-style: italic; margin-top: 50px;'>Dibuat oleh: Muhammad Aditya Pratama</p>"
+      );
+    </script>
+  </body>
+</html>
